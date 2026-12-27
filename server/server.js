@@ -5,10 +5,13 @@ const path = require("path");
 const { randomUUID } = require("crypto");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
+
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "../public")));
 
 // JSON storage location
 const NOTES_FILE = path.join(__dirname, "notes.json");
@@ -27,17 +30,13 @@ async function saveNotes(notes) {
     );
 }
 
-// Home route
-app.get("/", (req, res) => {
-    res.send("Welcome to Quick Notes API!");
-});
-
 // GET: Retrieve all notes
 app.get("/notes", async (req, res) => {
     try {
         const notes = await readNotes();
-        res.json(notes);
+        res.status(200).json(notes);
     } catch (error) {
+        console.error(error);
         res.status(500).json({
             message: "Failed to fetch notes"
         });
@@ -47,43 +46,61 @@ app.get("/notes", async (req, res) => {
 // POST: Create a new note
 app.post("/notes", async (req, res) => {
     try {
-        const { title, content } = req.body;
+        const { text } = req.body;
 
-        // Validate input
-        if (
-            typeof title !== "string" ||
-            typeof content !== "string" ||
-            !title.trim() ||
-            !content.trim()
-        ) {
+        if (typeof text !== "string" || !text.trim()) {
             return res.status(400).json({
-                message: "Title and content are required"
+                message: "Note text is required"
             });
         }
 
-        // Get existing notes
         const notes = await readNotes();
 
-        // Create new note
         const newNote = {
             id: randomUUID(),
-            title: title.trim(),
-            content: content.trim(),
+            text: text.trim(),
             createdAt: new Date().toISOString()
         };
 
-        // Add note
         notes.push(newNote);
 
-        // Save to JSON file
         await saveNotes(notes);
 
-        // Send response
         res.status(201).json(newNote);
 
     } catch (error) {
+        console.error(error);
         res.status(500).json({
             message: "Failed to create note"
+        });
+    }
+});
+
+// DELETE: Delete a note
+app.delete("/notes/:id", async (req, res) => {
+    try {
+        const notes = await readNotes();
+
+        const updatedNotes = notes.filter(
+            note => note.id !== req.params.id
+        );
+
+        if (notes.length === updatedNotes.length) {
+            return res.status(404).json({
+                message: "Note not found"
+            });
+        }
+
+        await saveNotes(updatedNotes);
+
+        res.status(200).json({
+            message: "Note deleted successfully"
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Failed to delete note"
         });
     }
 });
