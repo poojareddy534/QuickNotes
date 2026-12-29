@@ -1,8 +1,22 @@
 [
   {
-    "id": "997f58cc-fa77-4f79-9989-ee0ec90dd4b4",
-    "title": "Learning JavaScript",
-    "content": "Understanding asynchronous programming.",
-    "createdAt": "2026-12-26T17:44:50.423Z"
+    "id": "d20ecf99-09ad-44d1-9be6-2ca4f97bf5b1",
+    "text": "Today i have learned Machine Learning concepts - in that KNN algorithm, Decision tree , Naive bayes theorem \nWhole day was good , enjoyed with my friends in the break time",
+    "createdAt": "2026-12-29T13:59:31.303Z"
+  },
+  {
+    "id": "dc269fb8-c5e7-42ec-ab94-89b05eb59838",
+    "text": "Complete my QuickNotes project",
+    "createdAt": "2026-12-29T14:03:53.867Z"
+  },
+  {
+    "id": "21d516b3-1f30-4384-b4a8-33bcd1c75209",
+    "text": "Python's Data Containers\n-List\n-Tuple\n-Set\n-Dictionary\n-String",
+    "createdAt": "2026-12-29T14:09:51.747Z"
+  },
+  {
+    "id": "e9f44075-92e6-4d86-bf6c-080a67bdeb0a",
+    "text": "Don't forget to submit OB assignment",
+    "createdAt": "2026-12-29T14:10:25.642Z"
   }
 ]

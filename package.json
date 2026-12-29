@@ -1,12 +1,19 @@
+
 {
   "name": "quicknotes",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A modern full-stack note-taking application",
+  "main": "server/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "quicknotes",
+    "notes",
+    "nodejs",
+    "express"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",

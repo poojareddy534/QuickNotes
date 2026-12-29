@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickNotes | Your Personal Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <a href="#" class="brand" data-page="dashboard">
+                <span class="brand-icon">✦</span>
+                <span>QuickNotes</span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">
+                    <span>⌂</span> Dashboard
+                </button>
+                <button class="nav-link" data-page="create">
+                    <span>＋</span> Create Note
+                </button>
+                <button class="nav-link" data-page="notes">
+                    <span>▤</span> My Notes
+                    <span class="nav-count" id="sidebarCount">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-decoration">✧</div>
+                <p>A little space for all your thoughts.</p>
+                <span>Stay organised. Stay inspired.</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="topbar-subtitle">YOUR PERSONAL SPACE</span>
+                    <h2 id="pageHeading">Dashboard</h2>
+                </div>
+                <div class="profile-avatar">Q</div>
+            </header>
+
+            <section class="page active" id="dashboardPage">
+                <div class="hero">
+                    <div class="hero-content">
+                        <span class="eyebrow">WELCOME TO QUICKNOTES ✨</span>
+                        <h1>Your thoughts,<br>beautifully organised.</h1>
+                        <p>Capture ideas, keep track of important things and make every thought count.</p>
+                        <button class="primary-button" data-page="create">＋ Create a Note</button>
+                    </div>
+                    <div class="hero-art">
+                        <div class="art-card art-card-back"></div>
+                        <div class="art-card art-card-front">
+                            <span>✦</span>
+                            <strong>Ideas start<br>with a thought.</strong>
+                            <small>YOUR SPACE TO THINK</small>
+                        </div>
+                        <div class="art-sparkle">✧</div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">YOUR WORKSPACE</span>
+                        <h2>At a glance</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <span>Total Notes</span>
+                        <strong id="dashboardCount">0</strong>
+                        <small>Notes in your workspace</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pink">✎</div>
+                        <span>Latest Activity</span>
+                        <strong id="latestActivity">—</strong>
+                        <small>Most recent note</small>
+                    </div>
+                </div>
+
+                <div class="section-heading recent-heading">
+                    <div>
+                        <span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span>
+                        <h2>Recent Notes</h2>
+                    </div>
+                    <button class="text-button" data-page="notes">View all notes →</button>
+                </div>
+
+                <div class="notes-grid" id="recentNotes"></div>
+            </section>
+
+            <section class="page" id="createPage">
+                <div class="page-intro">
+                    <span class="section-kicker">CAPTURE YOUR THOUGHTS</span>
+                    <h1>Create something new.</h1>
+                    <p>Write down an idea, reminder or anything worth remembering.</p>
+                </div>
+
+                <div class="editor-card">
+                    <div class="editor-top">
+                        <span class="editor-icon">✎</span>
+                        <div>
+                            <h2>New Note</h2>
+                            <p>Your next thought starts here.</p>
+                        </div>
+                    </div>
+
+                    <form id="noteForm">
+                        <label for="noteText">NOTE CONTENT</label>
+                        <textarea id="noteText" placeholder="Start writing your thoughts here..." required></textarea>
+                        <div class="editor-footer">
+                            <span>Keep your thoughts safe and organised.</span>
+                            <button type="submit" class="primary-button" id="addButton">Save Note <span>→</span></button>
+                        </div>
+                    </form>
+                    <p id="message" class="message" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section class="page" id="notesPage">
+                <div class="page-intro notes-intro">
+                    <div>
+                        <span class="section-kicker">YOUR COLLECTION</span>
+                        <h1>All your notes.</h1>
+                        <p>Everything you've saved, all in one place.</p>
+                    </div>
+                    <button class="primary-button" data-page="create">＋ New Note</button>
+                </div>
+
+                <div class="notes-toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search your notes...">
+                    </div>
+
+                    <select id="dateFilter" aria-label="Filter by date">
+                        <option value="all">All dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">Last 7 days</option>
+                        <option value="month">Last 30 days</option>
+                    </select>
+
+                    <select id="sortSelect" aria-label="Sort notes">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="az">A – Z</option>
+                    </select>
+                </div>
+
+                <div class="notes-summary">
+                    <span id="notesCount">0 notes</span>
+                    <span>YOUR SAVED THOUGHTS</span>
+                </div>
+
+                <div class="notes-grid" id="notesList"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
